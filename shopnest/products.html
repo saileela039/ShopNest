@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products – ShopNest</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader"><div class="loader-logo">Shop<span>Nest</span></div></div>
+  <button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Shop<span>Nest</span></a>
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search products..." />
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="wishlist.html" class="nav-icon-btn"><i class="far fa-heart"></i><span class="nav-badge wishlist-badge" style="display:none">0</span></a>
+        <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="nav-badge cart-badge" style="display:none">0</span></a>
+        <a href="account.html" class="nav-icon-btn"><i class="far fa-user"></i></a>
+      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a><a href="products.html">Products</a>
+    <a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="account.html">My Account</a><a href="auth.html">Login</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>All Products</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Products</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="products-layout">
+
+        <!-- FILTERS SIDEBAR -->
+        <aside class="filters-sidebar">
+          <div class="filter-header">
+            <h3><i class="fas fa-sliders-h"></i> Filters</h3>
+            <span class="filter-clear" onclick="clearFilters()">Clear All</span>
+          </div>
+
+          <div class="filter-group">
+            <h4>Categories <i class="fas fa-chevron-down"></i></h4>
+            <div class="filter-options">
+              <label class="filter-check"><input type="checkbox" checked /> All Items <span class="filter-count">120</span></label>
+              <label class="filter-check"><input type="checkbox" /> Electronics <span class="filter-count">34</span></label>
+              <label class="filter-check"><input type="checkbox" /> Fashion <span class="filter-count">28</span></label>
+              <label class="filter-check"><input type="checkbox" /> Home & Living <span class="filter-count">22</span></label>
+              <label class="filter-check"><input type="checkbox" /> Sports <span class="filter-count">18</span></label>
+              <label class="filter-check"><input type="checkbox" /> Beauty <span class="filter-count">12</span></label>
+              <label class="filter-check"><input type="checkbox" /> Books <span class="filter-count">6</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Price Range <i class="fas fa-chevron-down"></i></h4>
+            <div class="price-range">
+              <input type="range" id="priceRange" min="0" max="500" value="500" />
+              <div class="price-labels">
+                <span>$0</span>
+                <span id="priceMaxVal">$500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Rating <i class="fas fa-chevron-down"></i></h4>
+            <div class="filter-options">
+              <label class="filter-check"><input type="checkbox" /> ★★★★★ (5 stars)</label>
+              <label class="filter-check"><input type="checkbox" /> ★★★★☆ (4+ stars)</label>
+              <label class="filter-check"><input type="checkbox" /> ★★★☆☆ (3+ stars)</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Color <i class="fas fa-chevron-down"></i></h4>
+            <div class="color-options">
+              <div class="color-dot" style="background:#1a1a2e" title="Navy"></div>
+              <div class="color-dot" style="background:#e94560" title="Red"></div>
+              <div class="color-dot" style="background:#f5a623" title="Gold"></div>
+              <div class="color-dot" style="background:#27ae60" title="Green"></div>
+              <div class="color-dot" style="background:#3498db" title="Blue"></div>
+              <div class="color-dot" style="background:#9b59b6" title="Purple"></div>
+              <div class="color-dot" style="background:#fff;border:1px solid #ccc" title="White"></div>
+              <div class="color-dot" style="background:#333" title="Black"></div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Availability <i class="fas fa-chevron-down"></i></h4>
+            <div class="filter-options">
+              <label class="filter-check"><input type="checkbox" checked /> In Stock <span class="filter-count">108</span></label>
+              <label class="filter-check"><input type="checkbox" /> Pre-Order <span class="filter-count">12</span></label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full mt-16">Apply Filters</button>
+        </aside>
+
+        <!-- PRODUCTS MAIN -->
+        <div class="products-main">
+          <div class="products-top-bar">
+            <p class="products-count">Showing <strong>12</strong> of <strong>120</strong> products</p>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+              <div class="products-sort">
+                <label>Sort by:</label>
+                <select>
+                  <option>Featured</option>
+                  <option>Price: Low to High</option>
+                  <option>Price: High to Low</option>
+                  <option>Newest First</option>
+                  <option>Best Rated</option>
+                </select>
+              </div>
+              <div class="view-toggle">
+                <button class="view-btn active" data-view="grid" onclick="setView('grid')"><i class="fas fa-th"></i></button>
+                <button class="view-btn" data-view="list" onclick="setView('list')"><i class="fas fa-list"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="products-grid" id="productsGrid">
+
+            <div class="product-card" data-category="electronics">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-new">New</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p1" onclick="toggleWishlist('p1','Wireless Headphones',79.99,'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=70','Electronics')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=70" alt="Wireless Headphones" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Electronics</div>
+                <h3 class="product-name">Premium Wireless Headphones</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(128)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$79.99</span><span class="price-old">$119.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p1','Wireless Headphones',79.99,'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=70','Electronics')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="fashion">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-sale">Sale</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p2" onclick="toggleWishlist('p2','Leather Handbag',149.99,'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=70','Fashion')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=70" alt="Leather Handbag" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Fashion</div>
+                <h3 class="product-name">Genuine Leather Handbag</h3>
+                <div class="product-rating"><div class="stars">★★★★☆</div><span class="rating-count">(86)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$149.99</span><span class="price-old">$210.00</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p2','Leather Handbag',149.99,'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=70','Fashion')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="home">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-hot">Hot</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p3" onclick="toggleWishlist('p3','Ceramic Mug Set',34.99,'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=70','Home')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=70" alt="Ceramic Mug Set" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Home & Living</div>
+                <h3 class="product-name">Artisan Ceramic Mug Set</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(204)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$34.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p3','Ceramic Mug Set',34.99,'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=70','Home')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="electronics">
+              <div class="product-img-wrap">
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p4" onclick="toggleWishlist('p4','Smart Watch',199.99,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=70','Electronics')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=70" alt="Smart Watch" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Electronics</div>
+                <h3 class="product-name">Pro Smart Watch Series X</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(312)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$199.99</span><span class="price-old">$280.00</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p4','Smart Watch',199.99,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=70','Electronics')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="sports">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-sale">-35%</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p5" onclick="toggleWishlist('p5','Runner Sneakers',89.99,'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=70','Sports')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=70" alt="Running Shoes" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Sports</div>
+                <h3 class="product-name">Pro Runner Sneakers</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(95)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$89.99</span><span class="price-old">$139.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p5','Runner Sneakers',89.99,'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=70','Sports')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="electronics">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-sale">-20%</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p6" onclick="toggleWishlist('p6','Film Camera',63.99,'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=70','Electronics')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=70" alt="Instant Camera" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Electronics</div>
+                <h3 class="product-name">Instant Film Camera</h3>
+                <div class="product-rating"><div class="stars">★★★★☆</div><span class="rating-count">(61)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$63.99</span><span class="price-old">$79.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p6','Film Camera',63.99,'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=70','Electronics')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="beauty">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-sale">-25%</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p7" onclick="toggleWishlist('p7','Luxury Perfume',44.99,'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=70','Beauty')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=70" alt="Perfume" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Beauty</div>
+                <h3 class="product-name">Luxury Perfume 100ml</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(147)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$44.99</span><span class="price-old">$59.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p7','Luxury Perfume',44.99,'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=70','Beauty')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="home">
+              <div class="product-img-wrap">
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p8" onclick="toggleWishlist('p8','Desk Lamp',49.99,'https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=70','Home')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=70" alt="Desk Lamp" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Home & Living</div>
+                <h3 class="product-name">Modern Desk Lamp</h3>
+                <div class="product-rating"><div class="stars">★★★★☆</div><span class="rating-count">(78)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$49.99</span><span class="price-old">$69.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p8','Desk Lamp',49.99,'https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=70','Home')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="fashion">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-new">New</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p9" onclick="toggleWishlist('p9','Sunglasses',55.99,'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=70','Fashion')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=70" alt="Sunglasses" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Fashion</div>
+                <h3 class="product-name">UV400 Sunglasses</h3>
+                <div class="product-rating"><div class="stars">★★★★☆</div><span class="rating-count">(42)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$55.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p9','Sunglasses',55.99,'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=70','Fashion')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="home">
+              <div class="product-img-wrap">
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p10" onclick="toggleWishlist('p10','Plant Pot',22.99,'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&q=70','Home')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&q=70" alt="Plant Pot" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Home & Living</div>
+                <h3 class="product-name">Boho Ceramic Plant Pot</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(89)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$22.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p10','Plant Pot',22.99,'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&q=70','Home')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="sports">
+              <div class="product-img-wrap">
+                <div class="product-badges"><span class="badge badge-hot">Hot</span></div>
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p11" onclick="toggleWishlist('p11','Yoga Mat',38.99,'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=70','Sports')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=70" alt="Yoga Mat" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Sports</div>
+                <h3 class="product-name">Premium Non-Slip Yoga Mat</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(215)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$38.99</span><span class="price-old">$54.99</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p11','Yoga Mat',38.99,'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=70','Sports')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="beauty">
+              <div class="product-img-wrap">
+                <div class="product-actions">
+                  <button class="product-action-btn wishlist-btn" data-id="p12" onclick="toggleWishlist('p12','Skincare Set',68.00,'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=70','Beauty')"><i class="far fa-heart"></i></button>
+                  <a href="product-detail.html" class="product-action-btn"><i class="fas fa-eye"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=70" alt="Skincare" />
+              </div>
+              <div class="product-body">
+                <div class="product-category">Beauty</div>
+                <h3 class="product-name">Glow Skincare Set</h3>
+                <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(173)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="price-current">$68.00</span><span class="price-old">$89.00</span></div>
+                  <button class="add-to-cart-btn" onclick="addToCart('p12','Skincare Set',68.00,'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=70','Beauty')"><i class="fas fa-plus"></i> Add</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- PAGINATION -->
+          <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Shop<span>Nest</span></a>
+          <p class="footer-desc">Your modern shopping destination. Fast delivery, easy returns, exceptional service.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>My Account</h4><ul><li><a href="auth.html">Login / Register</a></li><li><a href="account.html">My Profile</a></li><li><a href="cart.html">Shopping Cart</a></li><li><a href="wishlist.html">Wishlist</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">Returns & Refunds</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ShopNest. All rights reserved.</p>
+        <div class="payment-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i><i class="fab fa-cc-stripe"></i></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Pagination click
+    document.querySelectorAll('.page-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    function clearFilters() {
+      document.querySelectorAll('.filter-check input').forEach(cb => cb.checked = false);
+      showToast('Filters cleared!', 'warning');
+    }
+  </script>
+</body>
+</html>
